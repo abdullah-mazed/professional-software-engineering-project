@@ -1,0 +1,29 @@
+name: Build dashboard
+
+# Builds the React dashboard (v3.x) in the cloud and keeps the built site as
+# an artifact for 3 days. Added in this fork only; not part of the upstream repo.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Astryx doctor (must pass before delivering)
+        run: npx astryx doctor --built dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-dist
+          path: dist/
+          retention-days: 3

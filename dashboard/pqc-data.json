@@ -40,6 +40,25 @@
   },
 
   "roles": {
+    "all": {
+      "label": "All roles",
+      "section": "Team Overview",
+      "question": "Where do we stand, and where do the three roles disagree?",
+      "stance": "",
+      "pages": [
+        "overview",
+        "customer",
+        "briefing",
+        "connections",
+        "alerts",
+        "libraries",
+        "keys",
+        "readiness",
+        "remediation",
+        "exceptions",
+        "changes"
+      ]
+    },
     "cio": { "label": "CIO", "section": "Executive Summary", "question": "Are we on track for our biggest customer?", "stance": "No customer outages, no extra budget this year, meet the contract deadline.", "pages": ["overview", "customer", "briefing", "changes"] },
     "pm": { "label": "Project Manager", "section": "Project Status", "question": "How close are we, and what is blocking us?", "stance": "Keep fallback for legacy field devices until certified replacements arrive in 2028.", "pages": ["overview", "readiness", "remediation", "exceptions", "changes"] },
     "sec": { "label": "Security Officer", "section": "Security Status", "question": "What can be harvested today and decrypted later?", "stance": "Disable classical fallback on all connections by the end of this quarter.", "pages": ["overview", "connections", "alerts", "libraries", "keys", "remediation", "exceptions"] }

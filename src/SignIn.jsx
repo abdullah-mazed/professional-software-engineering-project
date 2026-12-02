@@ -13,7 +13,8 @@ import { Icon } from '@astryxdesign/core/Icon';
 import { SelectableCard } from '@astryxdesign/core/SelectableCard';
 import { D } from './model.js';
 
-export const ROLE_IDS = ['cio', 'pm', 'sec'];
+// 'all' is the combined Team Overview: every page, one headline per role.
+export const ROLE_IDS = ['all', 'cio', 'pm', 'sec'];
 
 // Standalone sign-in page paints its own background (no app shell), as in the template.
 const pageStyle = { minHeight: '100%', backgroundColor: 'var(--color-background-body)' };

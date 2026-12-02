@@ -176,7 +176,7 @@ function AttentionRail({ M, go, role }) {
           </List>
         )}
       </RailSection>
-      {role === 'cio' && <>
+      {(role === 'cio' || role === 'all') && <>
       <Divider />
       <RailSection title="Sent to the CIO" subtitle={`Proactive notifications · next board report ${fmtDate(D.meta.next_board_report)}`}>
         <List density="compact" hasDividers>
@@ -226,6 +226,8 @@ export function Overview({ M, go, role }) {
   const history = M.series.map((v) => Number(round1(v)));
   const can = (page) => D.roles[role].pages.includes(page);
   const viewAll = (page, label = 'View all') => (can(page) ? <Button label={label} variant="secondary" size="sm" onClick={() => go(page)} /> : null);
+  // In the Team Overview each headline tile says which role it answers.
+  const area = (name) => (role === 'all' ? name : undefined);
 
   const tiles = {
     status: (
@@ -243,6 +245,7 @@ export function Overview({ M, go, role }) {
     forecast: (
       <KpiTile
         key="forecast"
+        area={area('Executive')}
         label="Contract forecast"
         dot={TONE_DOT[DEADLINE_TONE[M.deadline]]}
         dotLabel={DEADLINE_WORD[M.deadline]}
@@ -257,6 +260,7 @@ export function Overview({ M, go, role }) {
     readiness: (
       <KpiTile
         key="readiness"
+        area={area('Project')}
         label="Readiness score"
         value={round1(M.now)}
         unit="/ 100"
@@ -272,6 +276,7 @@ export function Overview({ M, go, role }) {
     hndl: (
       <KpiTile
         key="hndl"
+        area={area('Security')}
         label="HNDL exposure"
         dot={M.exposureGB > 0 ? 'error' : 'success'}
         value={gb(M.exposureGB)}
@@ -323,6 +328,7 @@ export function Overview({ M, go, role }) {
     ),
   };
   const TILES = {
+    all: ['status', 'forecast', 'readiness', 'hndl'],
     cio: ['status', 'forecast', 'readiness', 'budget'],
     pm: ['status', 'readiness', 'forecast', 'remediation'],
     sec: ['status', 'hndl', 'libraries', 'keys'],
@@ -359,11 +365,12 @@ export function Overview({ M, go, role }) {
     </WidgetCard>
   );
   const ROWS = {
+    all: [[trend, risks], [topConns, blockers]],
     cio: [[trend, risks], [byService]],
     pm: [[trend, byService], [blockers]],
     sec: [[traffic, topConns]],
   }[role];
-  const bannerLinks = { cio: 'briefing', pm: 'remediation', sec: 'libraries' }[role];
+  const bannerLinks = { all: 'briefing', cio: 'briefing', pm: 'remediation', sec: 'libraries' }[role];
 
   return {
     rail: <AttentionRail M={M} go={go} role={role} />,
